@@ -1,0 +1,17 @@
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+  padding: 0.6rem 1.35rem; border-radius: 999px; border: 1.5px solid var(--accion);
+  background: var(--accion); color: var(--accion-texto);
+  font-weight: 650; text-decoration: none; white-space: nowrap; gap: 0.5rem;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.boton:hover { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+.boton.suave { background: transparent; color: var(--tinta); border-color: var(--linea); }
+.boton.suave:hover { border-color: var(--tinta); background: var(--panel); }
+.boton.pequeno { min-height: 2.5rem; padding: 0.35rem 1rem; font-size: 0.95rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+@media (max-width: 40rem) {
+  .acciones { width: 100%; }
+  .acciones .boton { flex: 1 1 100%; }
+}

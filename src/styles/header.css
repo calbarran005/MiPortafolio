@@ -1,0 +1,109 @@
+.barra { position: sticky; top: 0; z-index: 20; height: 4.75rem; }
+.isla {
+  --ancho-isla: min(75rem, 100vw - 2.5rem);
+  position: absolute; top: 0.5rem; left: 50%; translate: -50% 0;
+  width: var(--ancho-isla); min-height: 3.75rem;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 1.25rem;
+  padding: 0.5rem 0; border: 1px solid transparent; border-radius: 2rem;
+  background: var(--fondo); color: var(--tinta);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.barra:not([data-estado='arriba']) .isla {
+  background: var(--panel); color: var(--tinta); border-color: var(--linea);
+  box-shadow: 0 12px 32px -12px rgb(19 26 43 / 0.28);
+  padding-inline: 0.6rem;
+}
+:root[data-theme='dark'] .barra:not([data-estado='arriba']) .isla { box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7); }
+.barra[data-estado='isla'] .isla { --ancho-isla: min(19rem, 100vw - 1.5rem); }
+.barra[data-estado='abierta'] .isla { --ancho-isla: min(52rem, 100vw - 1.5rem); }
+
+.marca { font: 700 1.15rem var(--display); text-decoration: none; white-space: nowrap; flex: none; }
+.marca-corta { display: none; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--accion); color: var(--accion-texto); font-size: 0.95rem; }
+.barra:not([data-estado='arriba']) .marca-larga { display: none; }
+.barra:not([data-estado='arriba']) .marca-corta { display: grid; }
+
+.actual {
+  display: none; align-items: center; justify-content: center; gap: 0.7rem; min-height: 2.6rem;
+  background: none; border: 0; border-radius: 999px; padding: 0 0.5rem; color: inherit;
+  font: 650 1rem var(--texto); cursor: pointer; white-space: nowrap;
+}
+.actual svg { width: 1.6rem; height: 1.6rem; flex: none; rotate: -90deg; }
+.actual circle { fill: none; stroke-width: 3; }
+.actual .pista { stroke: var(--linea); }
+.actual .avance { stroke: var(--acento); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.barra[data-estado='isla'] .actual { display: flex; flex: 1; justify-content: space-between; }
+.barra[data-estado='abierta'] .actual { display: flex; flex: none; order: 3; }
+.barra[data-estado='abierta'] .actual-texto { display: none; }
+
+.barra nav { display: flex; gap: 0.2rem; margin-left: auto; }
+.barra nav a { text-decoration: none; white-space: nowrap; color: var(--tenue); font-weight: 600; font-size: 0.98rem; padding: 0.4rem 0.7rem; border-radius: 999px; }
+.barra nav a:hover { color: var(--tinta); text-decoration: underline; }
+.barra nav a[aria-current] { color: var(--tinta); background: color-mix(in srgb, var(--tinta) 12%, transparent); }
+.barra-acciones { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.despliegue, .despliegue-in { display: contents; }
+.actual .cerrar { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0; rotate: 90deg; transform-origin: 12px 12px; }
+.actual .lineas { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0; rotate: 90deg; transform-origin: 12px 12px; }
+.actual circle, .actual .cerrar, .actual .lineas { transition: opacity 0.25s; }
+@media (min-width: 64.01rem) {
+  .barra[data-estado='isla'] nav, .barra[data-estado='isla'] .barra-acciones { display: none; }
+  .barra[data-estado='abierta'] nav, .barra[data-estado='abierta'] .barra-acciones { animation: aparecer 0.35s 0.08s both; }
+}
+@keyframes aparecer { from { opacity: 0; } }
+.tema {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  background: none; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta); cursor: pointer;
+}
+.tema svg { width: 1.2rem; fill: currentColor; }
+.tema circle { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.tema:hover { border-color: var(--tinta); }
+html:not(.js) .tema { display: none; }
+
+@media (max-width: 64rem) {
+  .isla {
+    flex-wrap: wrap; row-gap: 0; border-radius: 1.9rem;
+    transition: width 0.55s cubic-bezier(0.32, 1.2, 0.42, 1), padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  html.js .barra[data-estado='arriba'] .actual { display: flex; margin-left: auto; }
+  .barra[data-estado='abierta'] .isla { --ancho-isla: min(23rem, 100vw - 1.5rem); }
+  .barra[data-estado='abierta'] .actual { order: 0; margin-left: auto; }
+  .barra[data-estado='abierta'] .actual :is(circle, .avance) { opacity: 0; }
+  .barra[data-estado='abierta'] .actual .cerrar { opacity: 1; }
+  .barra[data-estado='arriba'] .actual circle { opacity: 0; }
+  .barra[data-estado='arriba'] .actual .lineas { opacity: 1; }
+
+  .despliegue {
+    display: grid; grid-template-rows: 0fr; width: 100%; visibility: hidden;
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.38s;
+  }
+  .despliegue-in { display: block; min-height: 0; overflow: hidden; }
+  .barra[data-estado='abierta'] .despliegue {
+    grid-template-rows: 1fr; visibility: visible;
+    transition: grid-template-rows 0.55s cubic-bezier(0.32, 1.15, 0.42, 1), visibility 0s;
+  }
+  .barra[data-estado='abierta'] .despliegue-in { max-height: calc(100dvh - 7rem); overflow-y: auto; overscroll-behavior: contain; }
+  .barra nav { display: flex; flex-direction: column; margin: 0; padding-top: 0.6rem; }
+  .barra nav a { padding: 0.7rem 0.9rem; font-size: 1.1rem; }
+  .barra .barra-acciones { display: flex; justify-content: space-between; margin-top: 0.5rem; padding: 0.7rem 0.2rem 0.15rem; border-top: 1px solid var(--linea); }
+  .barra nav a, .barra .barra-acciones { opacity: 0; translate: 0 -0.5rem; transition: opacity 0.18s, translate 0.18s; }
+  .barra[data-estado='abierta'] :is(nav a, .barra-acciones) {
+    opacity: 1; translate: 0 0;
+    transition: opacity 0.35s, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(0.08s + var(--n) * 0.035s);
+  }
+  .barra nav a:nth-child(1) { --n: 0; }
+  .barra nav a:nth-child(2) { --n: 1; }
+  .barra nav a:nth-child(3) { --n: 2; }
+  .barra nav a:nth-child(4) { --n: 3; }
+  .barra nav a:nth-child(5) { --n: 4; }
+  .barra .barra-acciones { --n: 5; }
+  .barra::after {
+    content: ''; position: fixed; inset: 0; height: 100dvh; z-index: -1; background: rgb(8 12 24 / 0.45);
+    opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s;
+  }
+  .barra[data-estado='abierta']::after { opacity: 1; visibility: visible; transition: opacity 0.35s, visibility 0s; }
+  html:not(.js) .despliegue, html:not(.js) .despliegue-in { display: contents; visibility: visible; }
+  html:not(.js) .barra nav { display: none; }
+  html:not(.js) .barra .barra-acciones { opacity: 1; translate: 0 0; margin: 0 0 0 auto; border: 0; padding: 0; }
+}

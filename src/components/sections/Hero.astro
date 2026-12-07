@@ -1,0 +1,23 @@
+---
+import { perfil } from '../../data/perfil.js';
+import GitHub from '../icons/GitHub.astro';
+import LinkedIn from '../icons/LinkedIn.astro';
+---
+
+<section id="inicio" class="portada ancho">
+  {perfil.disponible && <p class="disponible">Disponible para trabajar</p>}
+  <h1 translate="no">{perfil.nombre}</h1>
+  <p class="rol">{perfil.rol}</p>
+  <p class="intro">
+    Construyo aplicaciones web con React, Angular y Laravel, y aplicaciones móviles con Flutter.
+  </p>
+  <div class="acciones">
+    <a class="boton" href={perfil.cv} download>Descargar CV</a>
+    <a class="boton suave" href={perfil.whatsapp} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    <a class="boton suave" href={`mailto:${perfil.email}`}>Enviame un correo</a>
+  </div>
+  <ul class="redes">
+    <li><a href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />LinkedIn</a></li>
+    <li><a href={perfil.github} target="_blank" rel="noopener"><GitHub />GitHub</a></li>
+  </ul>
+</section>

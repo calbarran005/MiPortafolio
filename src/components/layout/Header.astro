@@ -1,0 +1,42 @@
+---
+import { perfil, navegacion } from '../../data/perfil.js';
+---
+
+<header class="barra" data-estado="arriba">
+  <div class="isla">
+    <a class="marca" href="#inicio" translate="no" aria-label={`${perfil.nombre}, ir al inicio`}>
+      <span class="marca-larga">{perfil.nombre}</span>
+      <span class="marca-corta" aria-hidden="true">{perfil.iniciales}</span>
+    </a>
+
+    <button class="actual" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="actual-texto">Menú</span>
+      <span class="oculto">, abrir o cerrar el menú</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="pista" cx="12" cy="12" r="9" />
+        <circle class="avance" cx="12" cy="12" r="9" pathLength="1" />
+        <path class="lineas" d="M4 8.5h16M4 15.5h16" />
+        <path class="cerrar" d="M7.5 7.5l9 9M16.5 7.5l-9 9" />
+      </svg>
+    </button>
+
+    <div class="despliegue" id="menu">
+      <div class="despliegue-in">
+        <nav aria-label="Secciones">
+          {navegacion.map(({ id, texto }) => <a href={`#${id}`}>{texto}</a>)}
+        </nav>
+        <div class="barra-acciones">
+          <button class="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
+          </button>
+          <a class="boton pequeno" href={perfil.cv} download>Descargar CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../../scripts/isla';
+  import '../../scripts/tema';
+</script>

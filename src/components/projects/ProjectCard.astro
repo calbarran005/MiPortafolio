@@ -1,0 +1,30 @@
+---
+interface Props {
+  nombre: string;
+  contexto: string;
+  descripcion: string;
+  tech: string[];
+  imagen: string;
+  ancho: number;
+  alto: number;
+  url: string;
+  accion: string;
+}
+
+const { nombre, contexto, descripcion, tech, imagen, ancho, alto, url, accion } = Astro.props;
+---
+
+<article class="proyecto">
+  <a class="vista" href={url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <img src={imagen} alt="" width={ancho} height={alto} loading="lazy" />
+  </a>
+  <div>
+    <h3>{nombre}</h3>
+    <p class="contexto">{contexto}</p>
+    <p class="descripcion">{descripcion}</p>
+    <ul class="tags" aria-label="Tecnologías usadas">
+      {tech.map((k) => <li translate="no">{k}</li>)}
+    </ul>
+    <a class="enlace" href={url} target="_blank" rel="noopener" aria-label={`${accion}: ${nombre}`}>{accion}</a>
+  </div>
+</article>

@@ -1,0 +1,19 @@
+---
+import { icono } from '../../utils/iconos';
+
+interface Props {
+  titulo: string;
+  items: string[][];
+}
+
+const { titulo, items } = Astro.props;
+---
+
+<div class="caja">
+  <h4>{titulo}</h4>
+  <ul>
+    {items.map(([texto, archivo]) => (
+      <li><img class={archivo} src={icono(archivo)} alt="" width="20" height="20" loading="lazy" />{texto}</li>
+    ))}
+  </ul>
+</div>

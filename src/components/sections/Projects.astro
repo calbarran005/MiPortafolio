@@ -1,0 +1,13 @@
+---
+import Code from '../icons/Code.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+import { proyectos } from '../../data/proyectos.js';
+---
+
+<section id="proyectos" class="seccion ancho" aria-labelledby="t-pro">
+  <h2 id="t-pro" class="con-icono"><Code />Proyectos</h2>
+  <p class="bajada">Productos en los que trabajé y desarrollo propio.</p>
+  <div class="proyectos">
+    {proyectos.map((proyecto) => <ProjectCard {...proyecto} />)}
+  </div>
+</section>

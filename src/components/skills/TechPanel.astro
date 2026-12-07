@@ -1,0 +1,22 @@
+---
+import { icono } from '../../utils/iconos';
+
+interface Props {
+  grupo: string;
+  items: string[][];
+}
+
+const { grupo, items } = Astro.props;
+---
+
+<div class={`panel ${grupo.toLowerCase()}`}>
+  <h3 class="panel-titulo">{grupo}</h3>
+  <ul class="logos">
+    {items.map(([nombre, archivo]) => (
+      <li>
+        <img class={archivo} src={icono(archivo)} alt="" width="48" height="48" loading="lazy" />
+        <span translate="no">{nombre}</span>
+      </li>
+    ))}
+  </ul>
+</div>

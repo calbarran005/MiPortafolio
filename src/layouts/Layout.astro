@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import { perfil } from '../data/perfil.js';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+const og = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nombreCompleto,
+  jobTitle: 'Full Stack Developer',
+  email: `mailto:${perfil.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Trujillo', addressCountry: 'PE' },
+  alumniOf: 'Universidad Nacional de Trujillo',
+  sameAs: [perfil.linkedin, perfil.github],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {Astro.site && <link rel="canonical" href={Astro.site.href} />}
+    <meta name="theme-color" content="#fafbfc" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('tema'); } catch {}
+        t ||= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.add('js');
+        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0f1420' : '#fafbfc';
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+import Briefcase from '../icons/Briefcase.astro';
+import ChevronRight from '../icons/ChevronRight.astro';
+import { periodo } from '../../utils/fechas.js';
+
+interface Props {
+  trabajo: {
+    id: string;
+    empresa: string;
+    puesto: string;
+    modalidad?: string;
+    inicio: number[];
+    fin: number[];
+    logros: string[];
+    sitios?: { texto: string; url: string }[];
+  };
+}
+
+const { trabajo } = Astro.props;
+const { id, empresa, puesto, modalidad, logros, sitios = [] } = trabajo;
+---
+
+<li id={id} class="trabajo">
+  <div class="trabajo-datos">
+    <div class="trabajo-fijo">
+      <span class="punto"><Briefcase /></span>
+      <h3>{puesto}{modalidad && ` (${modalidad.toLowerCase()})`}</h3>
+      <h4 translate="no">{empresa}</h4>
+      <p class="periodo">{periodo(trabajo)}</p>
+    </div>
+  </div>
+  <div class="trabajo-texto">
+    <p>{logros.join(' ')}</p>
+    {sitios.length > 0 && (
+      <ul class="sitios">
+        {sitios.map((s) => (
+          <li>
+            <a class="saber" href={s.url} target="_blank" rel="noopener" aria-label={`Visitar ${s.texto}`}>
+              {sitios.length > 1 ? s.texto : 'Saber más'}
+              <ChevronRight />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</li>

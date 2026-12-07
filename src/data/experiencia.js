@@ -1,0 +1,73 @@
+export const trabajos = [
+  { 
+    id: 'neonhouseled',
+    empresa: 'NEONHOUSELED SAC',
+    puesto: 'Full Stack Developer',
+    modalidad: 'Prácticas preprofesionales',
+    inicio: [2026, 5],
+    fin: [2026, 9],
+    tech: ['React', 'Laravel', 'n8n'],
+    sitios: [
+      { texto: 'digimedia-marketing.com', url: 'https://digimedia-marketing.com/' },
+      { texto: 'ledneonpublicidad.com', url: 'https://ledneonpublicidad.com/' },
+    ],
+    logros: [
+      'Desarrollé funcionalidades y resolví incidencias en aplicaciones con React y Laravel.',
+      'Optimicé componentes frontend y revisé Pull Requests para mantener la calidad del código.',
+      'Participé en el despliegue de aplicaciones y en la automatización de chatbots con n8n.',
+    ],
+  },
+  {
+    id: 'fmsac',
+    empresa: 'FMSAC',
+    puesto: 'Frontend Developer',
+    inicio: [2025, 6],
+    fin: [2025, 9],
+    tech: ['React', 'Angular', 'Tailwind CSS'],
+    logros: [
+      'Desarrollé y mantuve sistemas web con React, Angular y Tailwind CSS.',
+      'Modernicé interfaces y las migré a componentes reutilizables.',
+      'Optimicé procesos frontend y la experiencia de usuario.',
+    ],
+  },
+  {
+    id: 'teki',
+    empresa: 'Teki-Soluciones',
+    puesto: 'Mobile Developer (Flutter)',
+    inicio: [2025, 5],
+    fin: [2025, 7],
+    tech: ['Flutter', 'Dart', 'REST APIs'],
+    sitios: [{ texto: 'teki.pe', url: 'https://teki.pe/' }],
+    logros: [
+      'Desarrollé aplicaciones para iOS y Android con Flutter y Dart.',
+      'Integré APIs REST, gestioné el estado y apliqué patrones de diseño.',
+      'Participé en el diseño, la implementación, las pruebas y el despliegue.',
+    ],
+  },
+  {
+    id: 'guardsoft',
+    empresa: 'Guardsoft',
+    puesto: 'Frontend Developer',
+    inicio: [2025, 1],
+    fin: [2025, 4],
+    tech: ['Angular', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
+    logros: [
+      'Desarrollé interfaces con Angular, TypeScript y Tailwind CSS, integradas con APIs REST.',
+      'Implementé componentes reutilizables, validaciones y manejo de errores.',
+      'Optimicé el rendimiento y los Core Web Vitals.',
+    ],
+  },
+  {
+    id: 'firetensor',
+    empresa: 'FireTensor SAC',
+    puesto: 'Frontend Developer',
+    modalidad: 'Prácticas preprofesionales',
+    inicio: [2024, 9],
+    fin: [2025, 1],
+    tech: ['React', 'TypeScript'],
+    logros: [
+      'Desarrollé interfaces y funcionalidades con React y TypeScript.',
+      'Convertí diseños en interfaces funcionales junto a los equipos de diseño y producto.',
+    ],
+  },
+];

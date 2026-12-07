@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
+/Carlos_Albarran_CV.pdf

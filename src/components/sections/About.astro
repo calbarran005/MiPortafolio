@@ -1,0 +1,35 @@
+---
+import ProfileCheck from '../icons/ProfileCheck.astro';
+import { existsSync } from 'node:fs';
+import { perfil, formacion } from '../../data/perfil.js';
+
+const foto = ['jpg', 'png', 'webp'].map((e) => `foto.${e}`).find((f) => existsSync(`public/${f}`));
+---
+
+<section id="sobre-mi" class={`seccion ancho sobre ${foto ? 'con-foto' : ''}`} aria-labelledby="t-sobre">
+  {foto && <img class="foto" src={`/${foto}`} alt={perfil.nombreCompleto} width="640" height="800" loading="lazy" />}
+  <div>
+    <h2 id="t-sobre" class="con-icono"><ProfileCheck />Sobre mí</h2>
+    <p>
+      Soy {perfil.nombreCompleto}, egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo.
+      He trabajado en desarrollo web y móvil integrando APIs REST, optimizando rendimiento, resolviendo
+      incidencias y revisando código.
+    </p>
+    <p>
+      Me orienta construir soluciones escalables con buenas prácticas. Disfruto liderar equipos y resolver
+      problemas complejos.
+    </p>
+  </div>
+  <div class="estudios">
+    <h3>Formación</h3>
+    <ul>
+      {formacion.map((f) => (
+        <li>
+          <strong>{f.centro}</strong>
+          <span>{f.detalle}</span>
+          <span class="fechas">{f.periodo}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

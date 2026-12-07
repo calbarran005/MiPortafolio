@@ -1,0 +1,8 @@
+.contacto { background: #eef1f7; color: var(--tinta); border-top: 1px solid var(--linea); padding-block: var(--seccion); }
+:root[data-theme='dark'] .contacto { background: #171e2e; }
+.contacto h2 { font-size: clamp(2.75rem, 8vw, 6rem); font-stretch: 82%; font-weight: 800; }
+.contacto p { margin-top: 1rem; color: var(--tenue); font-size: 1.2rem; }
+.correo { display: inline-block; margin-block: 2rem; font: 600 clamp(1.15rem, 3.6vw, 2.4rem)/1.2 var(--display); overflow-wrap: anywhere; }
+.correo:hover { text-decoration-thickness: 3px; }
+.contacto .boton.suave { border-color: color-mix(in srgb, var(--tinta) 25%, transparent); }
+.contacto .boton.suave:hover { border-color: var(--tinta); }

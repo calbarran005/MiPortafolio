@@ -1,0 +1,21 @@
+---
+import TechPanel from '../skills/TechPanel.astro';
+import ListBox from '../skills/ListBox.astro';
+import { tecnologias, otras, herramientas, habilidades } from '../../data/tecnologias.js';
+---
+
+<section id="tecnologias" class="seccion ancho" aria-labelledby="t-tec">
+  <h2 id="t-tec">Tecnologías y habilidades</h2>
+  <div class="conocimientos">
+    {tecnologias.map((grupo) => <TechPanel {...grupo} />)}
+
+    <div class="panel completo">
+      <h3 class="panel-titulo">Herramientas &amp; Habilidades</h3>
+      <div class="mas">
+        <ListBox titulo="Herramientas & Workflow" items={herramientas} />
+        <ListBox titulo="Habilidades & Metodologías" items={habilidades.map((h) => [h, 'checkk'])} />
+      </div>
+    </div>
+  </div>
+  <p class="otras"><strong>También trabajo con</strong> <span translate="no">{otras.join(', ')}.</span></p>
+</section>
