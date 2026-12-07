@@ -17,12 +17,12 @@ export const formacion = [
   {
     centro: 'Universidad Nacional de Trujillo',
     detalle: 'Ingeniería de Sistemas, egresado',
-    periodo: '05/2022 – 12/2026',
+    periodo: 'May 2022 – Dic 2026',
   },
   {
     centro: 'CIDUNT',
     detalle: 'Centro de Idiomas de la Universidad Nacional de Trujillo',
-    periodo: '02/2021 – 08/2024',
+    periodo: 'Feb 2021 – Ago 2024',
   },
 ];
 

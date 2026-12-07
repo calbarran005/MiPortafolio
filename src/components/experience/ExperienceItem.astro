@@ -24,13 +24,13 @@ const { id, empresa, puesto, modalidad, logros, sitios = [] } = trabajo;
   <div class="trabajo-datos">
     <div class="trabajo-fijo">
       <span class="punto"><Briefcase /></span>
-      <h3>{puesto}{modalidad && ` (${modalidad.toLowerCase()})`}</h3>
+      <h3>{puesto}{modalidad && ` (${modalidad})`}</h3>
       <h4 translate="no">{empresa}</h4>
       <p class="periodo">{periodo(trabajo)}</p>
     </div>
   </div>
   <div class="trabajo-texto">
-    <p>{logros.join(' ')}</p>
+    <p class="text-justify">{logros.join(' ')}</p>
     {sitios.length > 0 && (
       <ul class="sitios">
         {sitios.map((s) => (

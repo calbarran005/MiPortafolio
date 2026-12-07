@@ -1,5 +1,6 @@
 ---
 import { perfil } from '../../data/perfil.js';
+import GraduationCap from '../icons/GraduationCap.astro';
 import GitHub from '../icons/GitHub.astro';
 import LinkedIn from '../icons/LinkedIn.astro';
 ---
@@ -8,8 +9,15 @@ import LinkedIn from '../icons/LinkedIn.astro';
   {perfil.disponible && <p class="disponible">Disponible para trabajar</p>}
   <h1 translate="no">{perfil.nombre}</h1>
   <p class="rol">{perfil.rol}</p>
+  <p class="egresado">
+    <GraduationCap />
+    Egresado de la Universidad Nacional de Trujillo (UNT)
+  </p>
   <p class="intro">
-    Construyo aplicaciones web con React, Angular y Laravel, y aplicaciones móviles con Flutter.
+    Egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo, con experiencia en desarrollo
+    web y móvil con React, Angular, Laravel, Node.js y Flutter. Experiencia en integración de APIs REST,
+    optimización de rendimiento, resolución de incidencias y revisión de código. Orientado a soluciones
+    escalables y buenas prácticas de desarrollo.
   </p>
   <div class="acciones">
     <a class="boton" href={perfil.cv} download>Descargar CV</a>

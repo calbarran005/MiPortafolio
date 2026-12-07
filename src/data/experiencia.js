@@ -3,7 +3,7 @@ export const trabajos = [
     id: 'neonhouseled',
     empresa: 'NEONHOUSELED SAC',
     puesto: 'Full Stack Developer',
-    modalidad: 'Prácticas preprofesionales',
+    modalidad: '',
     inicio: [2026, 5],
     fin: [2026, 9],
     tech: ['React', 'Laravel', 'n8n'],
@@ -20,9 +20,9 @@ export const trabajos = [
   {
     id: 'fmsac',
     empresa: 'FMSAC',
-    puesto: 'Frontend Developer',
+    puesto: 'Full Stack Developer',
     inicio: [2025, 6],
-    fin: [2025, 9],
+    fin: [2025, 12],
     tech: ['React', 'Angular', 'Tailwind CSS'],
     logros: [
       'Desarrollé y mantuve sistemas web con React, Angular y Tailwind CSS.',

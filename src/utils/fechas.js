@@ -1,3 +1,3 @@
-const dos = (n) => String(n).padStart(2, '0');
-export const periodo = (t) =>
-  `${dos(t.inicio[1])}/${t.inicio[0]} – ${dos(t.fin[1])}/${t.fin[0]}`;
+const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sept', 'Oct', 'Nov', 'Dic'];
+const fecha = ([anio, mes]) => `${MESES[mes - 1]} ${anio}`;
+export const periodo = (t) => `${fecha(t.inicio)} – ${fecha(t.fin)}`;
