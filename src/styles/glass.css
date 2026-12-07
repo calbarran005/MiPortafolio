@@ -1,0 +1,75 @@
+/* Glassmorfismo estilo iOS. Para quitarlo, borra su @import en global.css. */
+:root {
+  --vidrio: rgb(255 255 255 / 0.55);
+  --vidrio-borde: rgb(19 26 43 / 0.1);
+  --vidrio-brillo: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --vidrio-sombra: 0 12px 32px -16px rgb(19 26 43 / 0.28);
+  --desenfoque: blur(20px) saturate(180%);
+  --luz-1: rgb(64 132 255 / 0.2);
+  --luz-2: rgb(150 100 255 / 0.15);
+  --luz-3: rgb(40 200 190 / 0.14);
+}
+:root[data-theme='dark'] {
+  --vidrio: rgb(255 255 255 / 0.065);
+  --vidrio-borde: rgb(255 255 255 / 0.13);
+  --vidrio-brillo: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --vidrio-sombra: 0 16px 40px -18px rgb(0 0 0 / 0.7);
+  --luz-1: rgb(64 120 255 / 0.22);
+  --luz-2: rgb(140 80 255 / 0.17);
+  --luz-3: rgb(30 190 180 / 0.12);
+}
+
+/* Luces de fondo: sin color detrás, el desenfoque no se percibe. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38rem 38rem at 85% 18%, var(--luz-1), transparent 70%),
+    radial-gradient(34rem 34rem at 5% 55%, var(--luz-2), transparent 70%),
+    radial-gradient(36rem 36rem at 70% 95%, var(--luz-3), transparent 70%);
+}
+
+.barra:not([data-estado='arriba']) .isla,
+:root[data-theme='dark'] .barra:not([data-estado='arriba']) .isla,
+.boton.suave, .tema, .disponible, .redes a, .nucleo,
+.panel, :root[data-theme='dark'] .panel,
+.caja, :root[data-theme='dark'] .caja,
+.estudios, .contacto .ancho {
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  box-shadow: var(--vidrio-brillo), var(--vidrio-sombra);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+}
+
+.boton.suave:hover, .tema:hover, .contacto .boton.suave:hover {
+  background: color-mix(in srgb, var(--tinta) 10%, transparent);
+  border-color: color-mix(in srgb, var(--tinta) 35%, transparent);
+}
+
+/* El menú desplegado en móvil necesita más opacidad para leerse. */
+@media (max-width: 64rem) {
+  .barra[data-estado='abierta'] .isla,
+  :root[data-theme='dark'] .barra[data-estado='abierta'] .isla {
+    background: color-mix(in srgb, var(--panel) 85%, transparent);
+  }
+}
+
+.disponible, .redes a { border-radius: 999px; padding: 0.35rem 0.9rem; }
+.redes { gap: 0.7rem; }
+.redes a:hover { text-decoration: none; border-color: color-mix(in srgb, var(--tinta) 35%, transparent); }
+
+.panel, .estudios, .contacto .ancho { border-radius: 1.75rem; }
+.caja { border-radius: 1.25rem; }
+.estudios { padding: 1.5rem 1.75rem 0.5rem; }
+.estudios li:last-child { border-bottom: 0; }
+
+.contacto, :root[data-theme='dark'] .contacto { background: transparent; border-top: 0; }
+.contacto .ancho { padding: clamp(1.5rem, 5vw, 4rem); }
+
+/* Fondos sólidos si el sistema pide menos transparencia. */
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme='dark'] { --vidrio: var(--panel); --desenfoque: none; }
+}
+
+/* Arriba del todo la barra no lleva fondo, para no tapar las luces. */
+.barra[data-estado='arriba'] .isla { background: transparent; }

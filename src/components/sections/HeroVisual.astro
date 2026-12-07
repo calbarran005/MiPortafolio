@@ -1,0 +1,27 @@
+---
+import Code from '../icons/Code.astro';
+import { icono } from '../../utils/iconos';
+
+const orbitas = [
+  { clase: 'interior', iconos: ['react', 'angular-icon', 'typescript-icon', 'nodejs', 'n8n'] },
+  { clase: 'exterior', iconos: ['flutter', 'php', 'java', 'mysql-logo', 'javascript-logo', 'spring', 'microsoftsqlserver', 'docker'] },
+];
+---
+
+<div class="visual" aria-hidden="true">
+  <canvas class="red"></canvas>
+  {orbitas.map(({ clase, iconos }) => (
+    <ul class={`orbita ${clase}`}>
+      {iconos.map((nombre, i) => (
+        <li style={`--angulo: ${(360 / iconos.length) * i}deg`}>
+          <img class={nombre} src={icono(nombre)} alt="" width="44" height="44" />
+        </li>
+      ))}
+    </ul>
+  ))}
+  <div class="nucleo"><Code /></div>
+</div>
+
+<script>
+  import '../../scripts/red';
+</script>

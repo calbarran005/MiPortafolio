@@ -15,3 +15,52 @@
 .redes a:hover { color: var(--tinta); }
 .disponible { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 600; color: var(--disponible); }
 .disponible::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
+
+.visual { display: none; }
+
+@media (min-width: 64.01rem) {
+  .portada { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .visual {
+    display: grid; place-items: center; position: relative;
+    width: 100%; aspect-ratio: 1; container-type: inline-size;
+  }
+}
+.visual > * { grid-area: 1 / 1; }
+.red { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--acento); }
+
+.orbita { position: relative; display: grid; place-items: center; width: 0; height: 0; }
+.orbita::before {
+  content: ''; position: absolute; width: calc(var(--radio) * 2); height: calc(var(--radio) * 2);
+  border: 1px dashed var(--linea); border-radius: 50%;
+}
+.orbita.interior { --radio: 24cqi; --vuelta: 28s; }
+.orbita.exterior { --radio: 42cqi; --vuelta: 46s; }
+.orbita li {
+  position: absolute; display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+  transform: rotate(var(--angulo)) translateX(var(--radio)) rotate(calc(-1 * var(--angulo)));
+  animation: orbitar var(--vuelta) linear infinite;
+}
+.orbita.exterior li { animation-direction: reverse; }
+.orbita img { width: 2.75rem; height: 2.75rem; object-fit: contain; filter: drop-shadow(0 0 6px var(--fondo)); }
+/* Logos con partes negras: se aclaran en el tema oscuro sin perder su tono. */
+:root[data-theme='dark'] .orbita :is(.nodejs, .microsoftsqlserver) {
+  filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 6px var(--fondo));
+}
+.orbita .mysql-logo { scale: 1.35; }
+@keyframes orbitar {
+  from { transform: rotate(var(--angulo)) translateX(var(--radio)) rotate(calc(-1 * var(--angulo))); }
+  to { transform: rotate(calc(var(--angulo) + 360deg)) translateX(var(--radio)) rotate(calc(-360deg - var(--angulo))); }
+}
+.nucleo {
+  position: relative; display: grid; place-items: center; width: 6rem; height: 6rem;
+  border-radius: 50%; background: var(--panel); border: 1px solid var(--linea); color: var(--acento);
+  box-shadow: 0 0 48px -8px color-mix(in srgb, var(--acento) 55%, transparent);
+}
+.nucleo .icono-titulo.codigo { width: 2.75rem; height: 2.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbita li { animation: none; }
+}
+@media print {
+  .visual { display: none; }
+}

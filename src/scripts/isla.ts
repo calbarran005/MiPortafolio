@@ -3,6 +3,7 @@ const isla = barra.querySelector<HTMLElement>('.isla')!;
 const actual = barra.querySelector<HTMLButtonElement>('.actual')!;
 const etiqueta = actual.querySelector<HTMLElement>('.actual-texto')!;
 const avance = actual.querySelector<SVGCircleElement>('.avance')!;
+const menu = barra.querySelector<HTMLElement>('nav')!;
 const enlaces = [...barra.querySelectorAll<HTMLAnchorElement>('nav a')];
 const secciones = [...document.querySelectorAll<HTMLElement>('main > section')];
 const nombres: Record<string, string> = Object.fromEntries(enlaces.map((a) => [a.hash.slice(1), a.textContent!]));
@@ -31,6 +32,17 @@ function pintar() {
   enlaces.forEach((a) =>
     a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'),
   );
+  marcar(enlaces.find((a) => a.hash === `#${id}`));
+}
+
+// Mueve el resaltado del menú hasta el enlace activo; CSS anima el recorrido.
+function marcar(a?: HTMLAnchorElement) {
+  menu.style.setProperty('--marca-ver', a?.offsetWidth ? '1' : '0');
+  if (!a?.offsetWidth) return;
+  menu.style.setProperty('--marca-x', `${a.offsetLeft}px`);
+  menu.style.setProperty('--marca-y', `${a.offsetTop}px`);
+  menu.style.setProperty('--marca-ancho', `${a.offsetWidth}px`);
+  menu.style.setProperty('--marca-alto', `${a.offsetHeight}px`);
 }
 
 function abrir(si: boolean) {
@@ -77,6 +89,7 @@ addEventListener('keydown', (e) => {
   }
 });
 
+new ResizeObserver(pintar).observe(menu);
 pintar();
 
 export {};

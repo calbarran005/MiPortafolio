@@ -3,29 +3,35 @@ import { perfil } from '../../data/perfil.js';
 import GraduationCap from '../icons/GraduationCap.astro';
 import GitHub from '../icons/GitHub.astro';
 import LinkedIn from '../icons/LinkedIn.astro';
+import WhatsApp from '../icons/WhatsApp.astro';
+import Mail from '../icons/Mail.astro';
+import HeroVisual from './HeroVisual.astro';
 ---
 
 <section id="inicio" class="portada ancho">
-  {perfil.disponible && <p class="disponible">Disponible</p>}
-  <h1 translate="no">{perfil.nombre}</h1>
-  <p class="rol">{perfil.rol}</p>
-  <p class="egresado">
-    <GraduationCap />
-    Egresado de la Universidad Nacional de Trujillo (UNT)
-  </p>
-  <p class="intro">
-    Egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo, con experiencia en desarrollo
-    web y móvil con React, Angular, Laravel, Node.js y Flutter. Experiencia en integración de APIs REST,
-    optimización de rendimiento, resolución de incidencias y revisión de código. Orientado a soluciones
-    escalables y buenas prácticas de desarrollo.
-  </p>
-  <div class="acciones">
-    <a class="boton" href={perfil.cv} download>Descargar CV</a>
-    <a class="boton suave" href={perfil.whatsapp} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
-    <a class="boton suave" href={`mailto:${perfil.email}`}>Enviame un correo</a>
+  <div class="presentacion">
+    {perfil.disponible && <p class="disponible">Disponible</p>}
+    <h1 translate="no">{perfil.nombre}</h1>
+    <p class="rol">{perfil.rol}</p>
+    <p class="egresado">
+      <GraduationCap />
+      Egresado de la Universidad Nacional de Trujillo (UNT)
+    </p>
+    <p class="intro">
+      Egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo, con experiencia en desarrollo
+      web y móvil con React, Angular, Laravel, Node.js y Flutter. Experiencia en integración de APIs REST,
+      optimización de rendimiento, resolución de incidencias y revisión de código. Orientado a soluciones
+      escalables y buenas prácticas de desarrollo.
+    </p>
+    <div class="acciones">
+      <a class="boton" href={perfil.cv} download>Descargar CV</a>
+      <a class="boton suave" href={perfil.whatsapp} target="_blank" rel="noopener"><WhatsApp />Escríbeme por WhatsApp</a>
+      <a class="boton suave" href={`mailto:${perfil.email}`}><Mail />Envíame un correo</a>
+    </div>
+    <ul class="redes">
+      <li><a href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />LinkedIn</a></li>
+      <li><a href={perfil.github} target="_blank" rel="noopener"><GitHub />GitHub</a></li>
+    </ul>
   </div>
-  <ul class="redes">
-    <li><a href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />LinkedIn</a></li>
-    <li><a href={perfil.github} target="_blank" rel="noopener"><GitHub />GitHub</a></li>
-  </ul>
+  <HeroVisual />
 </section>

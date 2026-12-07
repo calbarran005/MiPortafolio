@@ -2,6 +2,7 @@
 import { perfil } from '../../data/perfil.js';
 import GitHub from '../icons/GitHub.astro';
 import LinkedIn from '../icons/LinkedIn.astro';
+import WhatsApp from '../icons/WhatsApp.astro';
 ---
 
 <section id="contacto" class="contacto" aria-labelledby="t-contacto">
@@ -10,7 +11,7 @@ import LinkedIn from '../icons/LinkedIn.astro';
     <p>Si buscas un desarrollador full stack para tu equipo, escríbeme.</p>
     <a class="correo" href={`mailto:${perfil.email}`}>{perfil.email}</a>
     <div class="acciones">
-      <a class="boton" href={perfil.whatsapp} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="boton" href={perfil.whatsapp} target="_blank" rel="noopener"><WhatsApp />Escribir por WhatsApp</a>
       <a class="boton suave" href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />Abrir LinkedIn</a>
       <a class="boton suave" href={perfil.github} target="_blank" rel="noopener"><GitHub />Abrir GitHub</a>
       <a class="boton suave" href={perfil.cv} download>Descargar CV</a>
