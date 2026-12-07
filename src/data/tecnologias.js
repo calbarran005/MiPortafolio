@@ -18,7 +18,7 @@ export const tecnologias = [
 
 export const otras = [
   'Laravel', 'NestJS', 'Express', 'Dart', 'REST APIs', 'PostgreSQL', 'Git Flow',
-  'Serenity BDD', 'Selenium', 'Cucumber', 'JUnit', 'Postman', 'JMeter', 'n8n',
+  'Serenity BDD', 'Selenium', 'Cucumber', 'JUnit', 'Postman', 'JMeter',
   'SOLID', 'Clean Code', 'Scrum', 'Agile',
 ];
 
@@ -28,6 +28,7 @@ export const herramientas = [
   ['Flujos de trabajo con ramas', 'branch'],
   ['Gestión de paquetes de dependencias', 'npm-icon'],
   ['Entornos de desarrollo VSCode', 'vscode3'],
+  ['Automatización de flujos con n8n', 'n8n'],
 ];
 
 export const habilidades = [
