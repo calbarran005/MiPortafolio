@@ -17,7 +17,7 @@ export const tecnologias = [
 ];
 
 export const otras = [
-  'Laravel', 'NestJS', 'Express', 'Dart', 'REST APIs', 'PostgreSQL', 'Git Flow',
+  'Laravel', '.Net', 'NestJS', 'Express', 'Dart', 'REST APIs', 'PostgreSQL', 'Git Flow',
   'Serenity BDD', 'Selenium', 'Cucumber', 'JUnit', 'Postman', 'JMeter',
   'SOLID', 'Clean Code', 'Scrum', 'Agile',
 ];

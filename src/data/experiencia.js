@@ -1,8 +1,8 @@
 export const trabajos = [
   { 
     id: 'neonhouseled',
-    empresa: 'NEONHOUSELED SAC',
-    puesto: 'Full Stack Developer',
+    empresa: 'NHL Decoración Comercial',
+    puesto: 'Desarrollador Full-Stack & Automatización (Líder Técnico)',
     modalidad: '',
     inicio: [2026, 5],
     fin: [2026, 9],

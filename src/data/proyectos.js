@@ -1,7 +1,7 @@
 export const proyectos = [
   {
     nombre: 'DigiMedia Marketing',
-    contexto: 'Desarrollado en NEONHOUSELED',
+    contexto: 'Desarrollado en NHL Decoración Comercial',
     descripcion:
       'Sitio web de una agencia de marketing digital en Lima, con sus servicios, blog y canales de contacto.',
     tech: ['React', 'Laravel'],
