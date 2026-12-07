@@ -1,6 +1,6 @@
 .sobre { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem 4rem; align-items: start; padding-bottom: var(--seccion); }
 .sobre.con-foto { grid-template-columns: 15rem minmax(0, 1.4fr) minmax(0, 1fr); }
-.sobre > div > p { margin-top: 1.25rem; max-width: 36rem; font-size: 1.15rem; }
+.sobre > div > p { margin-top: 1.25rem; max-width: 36rem; font-size: 1.15rem; text-align: justify; hyphens: auto; }
 .foto { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
 .estudios { padding-top: 0.75rem; }
 .estudios li { display: flex; flex-direction: column; padding-block: 1.1rem; border-bottom: 1px solid var(--linea); }

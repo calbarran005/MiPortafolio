@@ -8,16 +8,18 @@ const foto = ['jpg', 'png', 'webp'].map((e) => `foto.${e}`).find((f) => existsSy
 
 <section id="sobre-mi" class={`seccion ancho sobre ${foto ? 'con-foto' : ''}`} aria-labelledby="t-sobre">
   {foto && <img class="foto" src={`/${foto}`} alt={perfil.nombreCompleto} width="640" height="800" loading="lazy" />}
-  <div>
+  <div class="text-justify" >
     <h2 id="t-sobre" class="con-icono"><ProfileCheck />Sobre mí</h2>
-    <p>
-      Soy {perfil.nombreCompleto}, egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo.
-      He trabajado en desarrollo web y móvil integrando APIs REST, optimizando rendimiento, resolviendo
-      incidencias y revisando código.
+    <p >
+      Soy {perfil.nombreCompleto}, egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo,
+      con experiencia en desarrollo de aplicaciones web y móviles, integración de APIs REST, optimización del
+      rendimiento, resolución de incidencias y revisión de código.
     </p>
-    <p>
-      Me orienta construir soluciones escalables con buenas prácticas. Disfruto liderar equipos y resolver
-      problemas complejos.
+    <p >
+      Me apasiona la tecnología y el desarrollo de soluciones innovadoras, escalables y eficientes, aplicando
+      buenas prácticas de ingeniería de software. Disfruto asumir nuevos retos, liderar equipos, resolver
+      problemas complejos y aprender continuamente nuevas tecnologías que me permitan generar valor a través
+      del software.
     </p>
   </div>
   <div class="estudios">
