@@ -9,7 +9,7 @@
 .vista img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
 .vista:hover img { transform: scale(1.025); }
 .contexto { color: var(--tenue); font-weight: 600; margin-top: 0.4rem; }
-.descripcion { margin-top: 0.9rem; max-width: 34rem; }
+.descripcion { margin-top: 0.9rem; max-width: 34rem; text-align: justify; hyphens: auto; }
 .proyecto .tags { margin-top: 1.1rem; }
 .proyecto .enlace { margin-top: 1.25rem; }
 
