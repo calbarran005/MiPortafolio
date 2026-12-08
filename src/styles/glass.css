@@ -60,6 +60,13 @@ body::before {
 
 .panel, .estudios, .contacto .ancho { border-radius: 1.75rem; }
 .caja { border-radius: 1.25rem; }
+/* Cajas de herramientas y habilidades sin borde. El brillo interior también dibujaba una línea. */
+.caja, :root[data-theme='dark'] .caja { border: 1px solid transparent; box-shadow: none; }
+/* Al pasar el cursor, solo esa caja se eleva y proyecta sombra, sin borde. */
+.mas .caja:hover, :root[data-theme='dark'] .mas .caja:hover {
+  translate: 0 -4px; scale: 1.03;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
 .estudios { padding: 1.5rem 1.75rem 0.5rem; }
 .estudios li:last-child { border-bottom: 0; }
 

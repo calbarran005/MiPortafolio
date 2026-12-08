@@ -9,13 +9,17 @@ import { tecnologias, otras, herramientas, habilidades } from '../../data/tecnol
   <div class="conocimientos">
     {tecnologias.map((grupo) => <TechPanel {...grupo} />)}
 
-    <div class="panel completo">
-      <h3 class="panel-titulo">Herramientas &amp; Habilidades</h3>
-      <div class="mas">
+   
+     <div class="panel completo mt-6">
+      
+        <h3 class="panel-titulo">Herramientas &amp; Habilidades</h3>
+      <div class="mas gap-10!">
         <ListBox titulo="Herramientas & Workflow" items={herramientas} />
         <ListBox titulo="Habilidades & Metodologías" items={habilidades.map((h) => [h, 'checkk'])} />
-      </div>
+      
+      
     </div>
+   </div>
   </div>
   <p class="otras"><strong>También trabajo con</strong> <span translate="no">{otras.join(', ')}.</span></p>
 </section>

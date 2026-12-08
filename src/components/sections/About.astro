@@ -6,7 +6,7 @@ import { perfil, formacion } from '../../data/perfil.js';
 const foto = ['jpg', 'png', 'webp'].map((e) => `foto.${e}`).find((f) => existsSync(`public/${f}`));
 ---
 
-<section id="sobre-mi" class={`seccion ancho sobre ${foto ? 'con-foto' : ''}`} aria-labelledby="t-sobre">
+<section id="sobre-mi" class={`seccion ancho sobre ${foto ? 'con-foto' : '-mb-[120px]'}`} aria-labelledby="t-sobre" >
   {foto && <img class="foto" src={`/${foto}`} alt={perfil.nombreCompleto} width="640" height="800" loading="lazy" />}
   <div class="text-justify" >
     <h2 id="t-sobre" class="con-icono"><ProfileCheck />Sobre mí</h2>

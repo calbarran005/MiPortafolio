@@ -62,3 +62,41 @@
   .mas { grid-template-columns: minmax(0, 1fr); }
   .caja { padding: 1.25rem 1rem; }
 }
+
+/* Separador animado: una luz recorre la línea entre los dos apartados. */
+.mas .caja { position: relative; }
+.mas .caja + .caja::before {
+  content: ''; position: absolute; pointer-events: none; border-radius: 999px;
+  top: 8%; bottom: 8%; left: calc(-1.25rem - 1px); width: 2px;
+  background: linear-gradient(transparent, var(--acento), transparent) 0 0 / 100% 50% no-repeat,
+    color-mix(in srgb, var(--tinta) 14%, transparent);
+  animation: recorrer-y 2.8s ease-in-out infinite alternate;
+}
+@keyframes recorrer-y { to { background-position: 0 100%, 0 0; } }
+
+/* Raya de color bajo cada título, que se estira al pasar el cursor. */
+.mas .caja h4::after {
+  content: ''; display: block; width: 2.5rem; height: 3px; margin-top: 0.4rem;
+  border-radius: 999px; background: var(--acento); transition: width 0.35s;
+}
+.mas .caja:hover h4::after { width: 6rem; }
+
+/* En móvil las cajas se apilan y el separador pasa a ser horizontal. */
+@media (max-width: 48rem) {
+  .mas .caja + .caja::before {
+    top: calc(-1.25rem - 1px); bottom: auto; left: 8%; right: 8%; width: auto; height: 2px;
+    background: linear-gradient(to right, transparent, var(--acento), transparent) 0 0 / 50% 100% no-repeat,
+      color-mix(in srgb, var(--tinta) 14%, transparent);
+    animation-name: recorrer-x;
+  }
+}
+@keyframes recorrer-x { to { background-position: 100% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mas .caja + .caja::before { animation: none; }
+}
+
+/* La tarjeta contenedora no reacciona: el hover es solo de la caja bajo el cursor. */
+.panel.completo:hover, :root[data-theme='dark'] .panel.completo:hover {
+  translate: none; scale: 1; box-shadow: var(--vidrio-brillo), var(--vidrio-sombra);
+}
+.panel.completo:hover::before { opacity: 0; }
