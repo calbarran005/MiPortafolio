@@ -69,7 +69,7 @@ isla.addEventListener('mouseenter', () => {
   }
 });
 isla.addEventListener('mouseleave', () => {
-  if (conRaton() && abierta) espera = window.setTimeout(() => abrir(false), 350);
+  if (conRaton() && abierta) espera = window.setTimeout(() => abrir(false), 100);
 });
 actual.addEventListener('click', () => {
   const recien = abierta && performance.now() - abiertaPorRaton < 400;

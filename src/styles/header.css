@@ -56,10 +56,26 @@ html:not(.js) .barra nav a[aria-current] { background: color-mix(in srgb, var(--
 .actual .lineas { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0; rotate: 90deg; transform-origin: 12px 12px; }
 .actual circle, .actual .cerrar, .actual .lineas { transition: opacity 0.25s; }
 @media (min-width: 64.01rem) {
-  .barra[data-estado='isla'] nav, .barra[data-estado='isla'] .barra-acciones { display: none; }
-  .barra[data-estado='abierta'] nav, .barra[data-estado='abierta'] .barra-acciones { animation: aparecer 0.35s 0.08s both; }
+  /* Al cerrar, el menú sale del flujo y se desvanece en vez de desaparecer de golpe. */
+  .barra[data-estado='isla'] .despliegue {
+    display: flex; align-items: center; gap: 1.25rem;
+    position: absolute; top: 0; bottom: 0; right: 0.6rem; pointer-events: none;
+    animation: desvanecer 0.2s ease-out both;
+  }
+  .barra[data-estado='isla'] .actual { animation: aparecer 0.25s 0.15s ease-out both; }
+  /* Con el menú abierto no cabe el anillo; solo se conserva si tiene el foco del teclado. */
+  .barra[data-estado='abierta'] .actual:not(:focus-visible) { display: none; }
+  /* Arranque y frenada suaves al expandir y contraer. */
+  .isla {
+    transition: width 0.4s cubic-bezier(0.45, 0, 0.15, 1), padding 0.4s cubic-bezier(0.45, 0, 0.15, 1),
+      background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  /* Recorta el menú mientras la isla crece, para que no se salga. */
+  .barra:not([data-estado='arriba']) .isla { overflow: clip; }
+  .barra[data-estado='abierta'] nav, .barra[data-estado='abierta'] .barra-acciones { animation: aparecer 0.3s 0.1s ease-out both; }
 }
-@keyframes aparecer { from { opacity: 0; } }
+@keyframes aparecer { from { opacity: 0; filter: blur(6px); } }
+@keyframes desvanecer { to { opacity: 0; filter: blur(6px); visibility: hidden; } }
 .tema {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
   background: none; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta); cursor: pointer;
