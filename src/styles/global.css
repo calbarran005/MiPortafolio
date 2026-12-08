@@ -1,3 +1,7 @@
+/* Tailwind sin Preflight, para no alterar los estilos propios. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 @import './base.css';
 @import './header.css';
 @import './buttons.css';
@@ -9,3 +13,6 @@
 @import './contact.css';
 @import './footer.css';
 @import './glass.css';
+
+/* dark: sigue el interruptor de tema, no el del sistema. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

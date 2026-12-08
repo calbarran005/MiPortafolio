@@ -2,7 +2,9 @@
 import { perfil } from '../../data/perfil.js';
 ---
 
-<footer class="pie ancho">
+<footer class="pie ancho sm:mb-2">
   <p>© {new Date().getFullYear()} {perfil.nombreCompleto}</p>
-  <a href="#inicio">Volver arriba</a>
+  <a class="subir" href="#inicio" aria-label="Volver arriba" title="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+  </a>
 </footer>
