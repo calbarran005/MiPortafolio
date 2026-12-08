@@ -24,6 +24,7 @@ function pintar() {
   const total = document.documentElement.scrollHeight - innerHeight;
   const parte = total > 0 ? Math.min(1, scrollY / total) : 0;
   avance.style.strokeDashoffset = String(1 - parte);
+  barra.toggleAttribute('data-completo', parte > 0.995);
 
   let id = secciones[0].id;
   for (const s of secciones) if (s.getBoundingClientRect().top <= innerHeight * 0.4) id = s.id;
