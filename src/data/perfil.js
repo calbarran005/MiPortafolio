@@ -9,7 +9,7 @@ export const perfil = {
     'https://wa.me/51928518990?text=' +
     encodeURIComponent('Hola Carlos, vi tu portafolio y quiero conversar.'),
   linkedin: 'https://www.linkedin.com/in/carlos-albarr%C3%A1n-a60a3638a/',
-  github: 'https://github.com/BluryfaceA',
+  github: 'https://github.com/calbarran005',
   cv: '/cv/Carlos-Albarran-CV.pdf',
 };
 
