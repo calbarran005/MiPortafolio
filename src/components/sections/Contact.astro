@@ -1,5 +1,6 @@
 ---
 import { perfil } from '../../data/perfil.js';
+import Download from '../icons/Download.astro';
 import GitHub from '../icons/GitHub.astro';
 import LinkedIn from '../icons/LinkedIn.astro';
 import WhatsApp from '../icons/WhatsApp.astro';
@@ -12,9 +13,9 @@ import WhatsApp from '../icons/WhatsApp.astro';
     <a class="correo" href={`mailto:${perfil.email}`}>{perfil.email}</a>
     <div class="acciones">
       <a class="boton" href={perfil.whatsapp} target="_blank" rel="noopener"><WhatsApp />Escribir por WhatsApp</a>
-      <a class="boton suave" href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />Abrir LinkedIn</a>
-      <a class="boton suave" href={perfil.github} target="_blank" rel="noopener"><GitHub />Abrir GitHub</a>
-      <a class="boton suave" href={perfil.cv} download>Descargar CV</a>
+      <a class="boton suave" href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />LinkedIn</a>
+      <a class="boton suave" href={perfil.github} target="_blank" rel="noopener"><GitHub /> GitHub</a>
+      <a class="boton suave" href={perfil.cv} download><Download />Descargar CV</a>
     </div>
   </div>
 </section>

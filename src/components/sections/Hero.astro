@@ -1,6 +1,7 @@
 ---
 import { perfil } from '../../data/perfil.js';
 import GraduationCap from '../icons/GraduationCap.astro';
+import Download from '../icons/Download.astro';
 import GitHub from '../icons/GitHub.astro';
 import LinkedIn from '../icons/LinkedIn.astro';
 import WhatsApp from '../icons/WhatsApp.astro';
@@ -24,7 +25,7 @@ import HeroVisual from './HeroVisual.astro';
       escalables y buenas prácticas de desarrollo.
     </p>
     <div class="acciones">
-      <a class="boton" href={perfil.cv} download>Descargar CV</a>
+      <a class="boton" href={perfil.cv} download><Download />Descargar CV</a>
       <a class="boton suave" href={perfil.whatsapp} target="_blank" rel="noopener"><WhatsApp />Escríbeme por WhatsApp</a>
       <a class="boton suave" href={`mailto:${perfil.email}`}><Mail />Envíame un correo</a>
     </div>

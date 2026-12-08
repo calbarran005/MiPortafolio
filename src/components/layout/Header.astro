@@ -1,5 +1,6 @@
 ---
 import { perfil, navegacion } from '../../data/perfil.js';
+import Download from '../icons/Download.astro';
 ---
 
 <header class="barra" data-estado="arriba">
@@ -29,7 +30,7 @@ import { perfil, navegacion } from '../../data/perfil.js';
           <button class="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
           </button>
-          <a class="boton pequeno" href={perfil.cv} download>Descargar CV</a>
+          <a class="boton pequeno" href={perfil.cv} download><Download />Descargar CV</a>
         </div>
       </div>
     </div>
