@@ -2,6 +2,10 @@ const barra = document.querySelector<HTMLElement>('.barra')!;
 const isla = barra.querySelector<HTMLElement>('.isla')!;
 const actual = barra.querySelector<HTMLButtonElement>('.actual')!;
 const etiqueta = actual.querySelector<HTMLElement>('.actual-texto')!;
+const textoMenu = etiqueta.textContent!;
+const textoInicio = etiqueta.dataset.inicio!;
+const enlaceIdioma = barra.querySelector<HTMLAnchorElement>('.idioma')!;
+const destinoIdioma = new URL(enlaceIdioma.href);
 const avance = actual.querySelector<SVGCircleElement>('.avance')!;
 const menu = barra.querySelector<HTMLElement>('nav')!;
 const enlaces = [...barra.querySelectorAll<HTMLAnchorElement>('nav a')];
@@ -29,7 +33,7 @@ function pintar() {
   let id = secciones[0].id;
   for (const s of secciones) if (s.getBoundingClientRect().top <= innerHeight * 0.4) id = s.id;
   if (parte > 0.995) id = secciones[secciones.length - 1].id;
-  etiqueta.textContent = arriba ? 'Menú' : (nombres[id] ?? 'Inicio');
+  etiqueta.textContent = arriba ? textoMenu : (nombres[id] ?? textoInicio);
   enlaces.forEach((a) =>
     a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'),
   );
@@ -92,5 +96,13 @@ addEventListener('keydown', (e) => {
 
 new ResizeObserver(pintar).observe(menu);
 pintar();
+
+function conservarAncla() {
+  destinoIdioma.hash = location.hash;
+  enlaceIdioma.href = destinoIdioma.href;
+}
+
+addEventListener('hashchange', conservarAncla);
+conservarAncla();
 
 export {};

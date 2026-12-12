@@ -2,34 +2,33 @@
 import ProfileCheck from '../icons/ProfileCheck.astro';
 import { existsSync } from 'node:fs';
 import { perfil, formacion } from '../../data/perfil.js';
+import { textos, type Idioma } from '../../data/idiomas';
+import { periodo } from '../../utils/fechas.js';
 
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
 const foto = ['jpg', 'png', 'webp'].map((e) => `foto.${e}`).find((f) => existsSync(`public/${f}`));
 ---
 
 <section id="sobre-mi" class={`seccion ancho sobre ${foto ? 'con-foto' : '-mb-[120px]'}`} aria-labelledby="t-sobre" >
   {foto && <img class="foto" src={`/${foto}`} alt={perfil.nombreCompleto} width="640" height="800" loading="lazy" />}
   <div class="text-justify" >
-    <h2 id="t-sobre" class="con-icono"><ProfileCheck />Sobre mí</h2>
-    <p >
-      Soy {perfil.nombreCompleto}, egresado de Ingeniería de Sistemas de la Universidad Nacional de Trujillo,
-      con experiencia en desarrollo de aplicaciones web y móviles, integración de APIs REST, optimización del
-      rendimiento, resolución de incidencias y revisión de código.
-    </p>
-    <p >
-      Me apasiona la tecnología y el desarrollo de soluciones innovadoras, escalables y eficientes, aplicando
-      buenas prácticas de ingeniería de software. Disfruto asumir nuevos retos, liderar equipos, resolver
-      problemas complejos y aprender continuamente nuevas tecnologías que me permitan generar valor a través
-      del software.
-    </p>
+    <h2 id="t-sobre" class="con-icono"><ProfileCheck />{t.sobreMi}</h2>
+    <p>{t.presentarse} {perfil.nombreCompleto}, {t.bio}</p>
+    <p>{t.intereses}</p>
   </div>
   <div class="estudios">
-    <h3>Formación</h3>
+    <h3>{t.formacion}</h3>
     <ul>
       {formacion.map((f) => (
         <li>
           <strong>{f.centro}</strong>
-          <span>{f.detalle}</span>
-          <span class="fechas">{f.periodo}</span>
+          <span>{f.detalle[idioma]}</span>
+          <span class="fechas">{periodo(f, idioma)}</span>
         </li>
       ))}
     </ul>

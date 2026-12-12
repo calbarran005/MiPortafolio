@@ -2,12 +2,20 @@
 import BriefcaseOutline from '../icons/BriefcaseOutline.astro';
 import ExperienceItem from '../experience/ExperienceItem.astro';
 import { trabajos } from '../../data/experiencia.js';
+import { textos, type Idioma } from '../../data/idiomas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
 ---
 
 <section id="experiencia" class="seccion ancho" aria-labelledby="t-exp">
-  <h2 id="t-exp" class="con-icono"><BriefcaseOutline />Experiencia laboral</h2>
-  <p class="bajada">Desarrollo web y móvil entre septiembre de 2024 y septiembre de 2026.</p>
+  <h2 id="t-exp" class="con-icono"><BriefcaseOutline />{t.experiencia}</h2>
+  <p class="bajada">{t.resumenExperiencia}</p>
   <ol class="trayectoria">
-    {trabajos.map((trabajo) => <ExperienceItem trabajo={trabajo} />)}
+    {trabajos.map((trabajo) => <ExperienceItem {trabajo} {idioma} />)}
   </ol>
 </section>

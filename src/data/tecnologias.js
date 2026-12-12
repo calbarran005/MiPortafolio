@@ -23,19 +23,19 @@ export const otras = [
 ];
 
 export const herramientas = [
-  ['Git', 'git'],
-  ['GitHub', 'github'],
-  ['Flujos de trabajo con ramas', 'branch'],
-  ['Gestión de paquetes de dependencias', 'npm-icon'],
-  ['Entornos de desarrollo VSCode', 'vscode3'],
-  ['Automatización de flujos con n8n', 'n8n'],
+  { es: 'Git', en: 'Git', icono: 'git' },
+  { es: 'GitHub', en: 'GitHub', icono: 'github' },
+  { es: 'Flujos de trabajo con ramas', en: 'Branching workflows', icono: 'branch' },
+  { es: 'Gestión de paquetes de dependencias', en: 'Dependency management', icono: 'npm-icon' },
+  { es: 'Entornos de desarrollo VSCode', en: 'VS Code development environments', icono: 'vscode3' },
+  { es: 'Automatización de flujos con n8n', en: 'Workflow automation with n8n', icono: 'n8n' },
 ];
 
 export const habilidades = [
-  'Comunicación asertiva',
-  'Trabajo en equipo',
-  'Resolución de problemas',
-  'Buenas prácticas de desarrollo',
-  'Arquitectura limpia',
-  'Inglés',
+  { es: 'Comunicación asertiva', en: 'Assertive communication' },
+  { es: 'Trabajo en equipo', en: 'Teamwork' },
+  { es: 'Resolución de problemas', en: 'Problem solving' },
+  { es: 'Buenas prácticas de desarrollo', en: 'Software development best practices' },
+  { es: 'Arquitectura limpia', en: 'Clean Architecture' },
+  { es: 'Inglés', en: 'English' },
 ];

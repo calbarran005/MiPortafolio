@@ -3,13 +3,19 @@ import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
 import { perfil } from '../data/perfil.js';
+import { rutas, type Idioma } from '../data/idiomas';
 
 interface Props {
+  idioma: Idioma;
   titulo: string;
   descripcion: string;
 }
 
-const { titulo, descripcion } = Astro.props;
+const { idioma, titulo, descripcion } = Astro.props;
+const urls = Astro.site ? {
+  es: new URL(rutas.es, Astro.site).href,
+  en: new URL(rutas.en, Astro.site).href,
+} : undefined;
 const og = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -24,19 +30,27 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={idioma}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_PE' : 'en_US'} />
+    <meta property="og:locale:alternate" content={idioma === 'es' ? 'en_US' : 'es_PE'} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:image" content={og} />
     <meta name="twitter:card" content="summary_large_image" />
-    {Astro.site && <link rel="canonical" href={Astro.site.href} />}
+    {urls && (
+      <>
+        <link rel="canonical" href={urls[idioma]} />
+        <link rel="alternate" hreflang="es" href={urls.es} />
+        <link rel="alternate" hreflang="en" href={urls.en} />
+        <link rel="alternate" hreflang="x-default" href={urls.es} />
+      </>
+    )}
     <meta name="theme-color" content="#fafbfc" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

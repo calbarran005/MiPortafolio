@@ -75,3 +75,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: ease; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: idioma;
+  }
+
+  :root:active-view-transition-type(idioma)::view-transition-old(root),
+  :root:active-view-transition-type(idioma)::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

@@ -1,21 +1,28 @@
 ---
-import { perfil } from '../../data/perfil.js';
+import { perfil, whatsapp } from '../../data/perfil.js';
+import { textos, type Idioma } from '../../data/idiomas';
 import Download from '../icons/Download.astro';
 import GitHub from '../icons/GitHub.astro';
 import LinkedIn from '../icons/LinkedIn.astro';
 import WhatsApp from '../icons/WhatsApp.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = textos[Astro.props.idioma];
 ---
 
 <section id="contacto" class="contacto" aria-labelledby="t-contacto">
   <div class="ancho">
-    <h2 id="t-contacto">¿Hablamos?</h2>
-    <p>Si buscas un desarrollador full stack para tu equipo, escríbeme.</p>
+    <h2 id="t-contacto">{t.contacto}</h2>
+    <p>{t.invitacion}</p>
     <a class="correo" href={`mailto:${perfil.email}`}>{perfil.email}</a>
     <div class="acciones">
-      <a class="boton" href={perfil.whatsapp} target="_blank" rel="noopener"><WhatsApp /> WhatsApp</a>
+      <a class="boton" href={whatsapp(t.mensajeWhatsApp)} target="_blank" rel="noopener"><WhatsApp /> WhatsApp</a>
       <a class="boton suave" href={perfil.linkedin} target="_blank" rel="noopener"><LinkedIn />LinkedIn</a>
       <a class="boton suave" href={perfil.github} target="_blank" rel="noopener"><GitHub /> GitHub</a>
-      <a class="boton suave" href={perfil.cv} download><Download />Descargar CV</a>
+      <a class="boton suave" href={perfil.cv} download><Download />{t.descargarCV}</a>
     </div>
   </div>
 </section>

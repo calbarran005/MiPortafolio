@@ -2,41 +2,36 @@
 import Briefcase from '../icons/Briefcase.astro';
 import ChevronRight from '../icons/ChevronRight.astro';
 import { periodo } from '../../utils/fechas.js';
+import { textos, type Idioma } from '../../data/idiomas';
+import type { trabajos } from '../../data/experiencia.js';
 
 interface Props {
-  trabajo: {
-    id: string;
-    empresa: string;
-    puesto: string;
-    modalidad?: string;
-    inicio: number[];
-    fin: number[];
-    logros: string[];
-    sitios?: { texto: string; url: string }[];
-  };
+  idioma: Idioma;
+  trabajo: (typeof trabajos)[number];
 }
 
-const { trabajo } = Astro.props;
+const { trabajo, idioma } = Astro.props;
 const { id, empresa, puesto, modalidad, logros, sitios = [] } = trabajo;
+const t = textos[idioma];
 ---
 
 <li id={id} class="trabajo">
   <div class="trabajo-datos">
     <div class="trabajo-fijo">
       <span class="punto"><Briefcase /></span>
-      <h3>{puesto}{modalidad && ` (${modalidad})`}</h3>
+      <h3>{puesto[idioma]}{modalidad && ` (${modalidad[idioma]})`}</h3>
       <h4 translate="no">{empresa}</h4>
-      <p class="periodo">{periodo(trabajo)}</p>
+      <p class="periodo">{periodo(trabajo, idioma)}</p>
     </div>
   </div>
   <div class="trabajo-texto">
-    <p class="text-justify">{logros.join(' ')}</p>
+    <p class="text-justify">{logros[idioma].join(' ')}</p>
     {sitios.length > 0 && (
       <ul class="sitios">
         {sitios.map((s) => (
           <li>
-            <a class="saber" href={s.url} target="_blank" rel="noopener" aria-label={`Visitar ${s.texto}`}>
-              {sitios.length > 1 ? s.texto : 'Saber más'}
+            <a class="saber" href={s.url} target="_blank" rel="noopener" aria-label={`${t.visitar} ${s.texto}`}>
+              {sitios.length > 1 ? s.texto : t.saberMas}
               <ChevronRight />
             </a>
           </li>

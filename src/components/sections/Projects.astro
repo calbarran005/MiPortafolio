@@ -2,12 +2,20 @@
 import Code from '../icons/Code.astro';
 import ProjectCard from '../projects/ProjectCard.astro';
 import { proyectos } from '../../data/proyectos.js';
+import { textos, type Idioma } from '../../data/idiomas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
 ---
 
 <section id="proyectos" class="seccion ancho" aria-labelledby="t-pro">
-  <h2 id="t-pro" class="con-icono"><Code />Proyectos</h2>
-  <p class="bajada">Productos en los que trabajé y desarrollo propio.</p>
+  <h2 id="t-pro" class="con-icono"><Code />{t.proyectos}</h2>
+  <p class="bajada">{t.resumenProyectos}</p>
   <div class="proyectos">
-    {proyectos.map((proyecto) => <ProjectCard {...proyecto} />)}
+    {proyectos.map((proyecto) => <ProjectCard {proyecto} {idioma} />)}
   </div>
 </section>

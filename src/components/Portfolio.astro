@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './layout/Header.astro';
+import Footer from './layout/Footer.astro';
+import Hero from './sections/Hero.astro';
+import Experience from './sections/Experience.astro';
+import Projects from './sections/Projects.astro';
+import Skills from './sections/Skills.astro';
+import About from './sections/About.astro';
+import Contact from './sections/Contact.astro';
+import { perfil } from '../data/perfil.js';
+import { textos, type Idioma } from '../data/idiomas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const titulo = `${perfil.nombre} | Full Stack Developer`;
+---
+
+<Layout {idioma} {titulo} descripcion={t.descripcion}>
+  <a class="saltar" href="#contenido">{t.saltar}</a>
+  <Header {idioma} />
+  <main id="contenido">
+    <Hero {idioma} />
+    <Experience {idioma} />
+    <Projects {idioma} />
+    <Skills {idioma} />
+    <About {idioma} />
+    <Contact {idioma} />
+  </main>
+  <Footer {idioma} />
+</Layout>

@@ -2,24 +2,28 @@
 import TechPanel from '../skills/TechPanel.astro';
 import ListBox from '../skills/ListBox.astro';
 import { tecnologias, otras, herramientas, habilidades } from '../../data/tecnologias.js';
+import { textos, type Idioma } from '../../data/idiomas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
 ---
 
 <section id="tecnologias" class="seccion ancho" aria-labelledby="t-tec">
-  <h2 id="t-tec">Tecnologías y habilidades</h2>
+  <h2 id="t-tec">{t.tecnologias}</h2>
   <div class="conocimientos">
     {tecnologias.map((grupo) => <TechPanel {...grupo} />)}
 
-   
-     <div class="panel completo mt-6">
-      
-        <h3 class="panel-titulo">Herramientas &amp; Habilidades</h3>
+    <div class="panel completo mt-6">
+      <h3 class="panel-titulo">{t.herramientasHabilidades}</h3>
       <div class="mas gap-10!">
-        <ListBox titulo="Herramientas & Workflow" items={herramientas} />
-        <ListBox titulo="Habilidades & Metodologías" items={habilidades.map((h) => [h, 'checkk'])} />
-      
-      
+        <ListBox titulo={t.herramientas} items={herramientas.map((h) => [h[idioma], h.icono])} />
+        <ListBox titulo={t.habilidades} items={habilidades.map((h) => [h[idioma], 'checkk'])} />
+      </div>
     </div>
-   </div>
   </div>
-  <p class="otras"><strong>También trabajo con</strong> <span translate="no">{otras.join(', ')}.</span></p>
+  <p class="otras"><strong>{t.otrasTecnologias}</strong> <span translate="no">{otras.join(', ')}.</span></p>
 </section>

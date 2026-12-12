@@ -1,17 +1,16 @@
 ---
+import { textos, type Idioma } from '../../data/idiomas';
+import type { proyectos } from '../../data/proyectos.js';
+
 interface Props {
-  nombre: string;
-  contexto: string;
-  descripcion: string;
-  tech: string[];
-  imagen: string;
-  ancho: number;
-  alto: number;
-  url: string;
-  accion: string;
+  idioma: Idioma;
+  proyecto: (typeof proyectos)[number];
 }
 
-const { nombre, contexto, descripcion, tech, imagen, ancho, alto, url, accion } = Astro.props;
+const { proyecto, idioma } = Astro.props;
+const { nombre, contexto, descripcion, tech, imagen, ancho, alto, url, codigoFuente } = proyecto;
+const t = textos[idioma];
+const accion = codigoFuente ? t.verCodigo : t.visitarSitio;
 ---
 
 <article class="proyecto">
@@ -19,12 +18,12 @@ const { nombre, contexto, descripcion, tech, imagen, ancho, alto, url, accion } 
     <img src={imagen} alt="" width={ancho} height={alto} loading="lazy" />
   </a>
   <div>
-    <h3>{nombre}</h3>
-    <p class="contexto">{contexto}</p>
-    <p class="descripcion">{descripcion}</p>
-    <ul class="tags" aria-label="Tecnologías usadas">
+    <h3>{nombre[idioma]}</h3>
+    <p class="contexto">{contexto[idioma]}</p>
+    <p class="descripcion">{descripcion[idioma]}</p>
+    <ul class="tags" aria-label={t.tecnologiasUsadas}>
       {tech.map((k) => <li translate="no">{k}</li>)}
     </ul>
-    <a class="enlace" href={url} target="_blank" rel="noopener" aria-label={`${accion}: ${nombre}`}>{accion}</a>
+    <a class="enlace" href={url} target="_blank" rel="noopener" aria-label={`${accion}: ${nombre[idioma]}`}>{accion}</a>
   </div>
 </article>

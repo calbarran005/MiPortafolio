@@ -16,7 +16,7 @@
 }
 :root[data-theme='dark'] .barra:not([data-estado='arriba']) .isla { box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7); }
 .barra[data-estado='isla'] .isla { --ancho-isla: min(19rem, 100vw - 1.5rem); }
-.barra[data-estado='abierta'] .isla { --ancho-isla: min(52rem, 100vw - 1.5rem); }
+.barra[data-estado='abierta'] .isla { --ancho-isla: min(56rem, 100vw - 1.5rem); }
 
 .marca { font: 700 1.15rem var(--display); text-decoration: none; white-space: nowrap; flex: none; }
 .marca-corta { display: none; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--accion); color: var(--accion-texto); font-size: 0.95rem; }
@@ -76,13 +76,14 @@ html:not(.js) .barra nav a[aria-current] { background: color-mix(in srgb, var(--
 }
 @keyframes aparecer { from { opacity: 0; filter: blur(6px); } }
 @keyframes desvanecer { to { opacity: 0; filter: blur(6px); visibility: hidden; } }
-.tema {
+.tema, .idioma {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
   background: none; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta); cursor: pointer;
 }
+.idioma { flex: none; font-weight: 650; font-size: 0.85rem; text-decoration: none; }
 .tema svg { width: 1.2rem; fill: currentColor; }
 .tema circle { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.tema:hover { border-color: var(--tinta); }
+.tema:hover, .idioma:hover { border-color: var(--tinta); }
 html:not(.js) .tema { display: none; }
 
 @media (max-width: 64rem) {

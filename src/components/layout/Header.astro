@@ -1,18 +1,27 @@
 ---
-import { perfil, navegacion } from '../../data/perfil.js';
+import { perfil } from '../../data/perfil.js';
+import { rutas, textos, type Idioma } from '../../data/idiomas';
 import Download from '../icons/Download.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const otroIdioma = idioma === 'es' ? 'en' : 'es';
 ---
 
 <header class="barra" data-estado="arriba">
   <div class="isla">
-    <a class="marca" href="#inicio" translate="no" aria-label={`${perfil.nombre}, ir al inicio`}>
-      <span class="marca-larga">{perfil.nombre}</span>
+    <a class="marca" href="#inicio" aria-label={`${perfil.nombre}, ${t.irAlInicio}`}>
+      <span class="marca-larga" translate="no">{perfil.nombre}</span>
       <span class="marca-corta" aria-hidden="true">{perfil.iniciales}</span>
     </a>
 
     <button class="actual" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="actual-texto">Menú</span>
-      <span class="oculto">, abrir o cerrar el menú</span>
+      <span class="actual-texto" data-inicio={t.inicio}>{t.menu}</span>
+      <span class="oculto">{t.alternarMenu}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle class="pista" cx="12" cy="12" r="9" />
         <circle class="avance" cx="12" cy="12" r="9" pathLength="1" />
@@ -24,14 +33,17 @@ import Download from '../icons/Download.astro';
 
     <div class="despliegue" id="menu">
       <div class="despliegue-in">
-        <nav aria-label="Secciones">
-          {navegacion.map(({ id, texto }) => <a href={`#${id}`}>{texto}</a>)}
+        <nav aria-label={t.secciones}>
+          {Object.entries(t.navegacion).map(([id, texto]) => <a href={`#${id}`}>{texto}</a>)}
         </nav>
         <div class="barra-acciones">
-          <button class="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+          <a class="idioma" href={rutas[otroIdioma]} hreflang={otroIdioma} aria-label={t.cambiarIdioma} title={t.cambiarIdioma}>
+            {otroIdioma.toUpperCase()}
+          </a>
+          <button class="tema" type="button" aria-label={t.alternarTema}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg>
           </button>
-          <a class="boton pequeno" href={perfil.cv} download><Download />Descargar CV</a>
+          <a class="boton pequeno" href={perfil.cv} download><Download />{t.descargarCV}</a>
         </div>
       </div>
     </div>
